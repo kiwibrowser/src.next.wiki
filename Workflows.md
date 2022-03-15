@@ -16,6 +16,7 @@ To keep the size of the repository small, we replicate only the files that are c
 * Use workflow `"Chromium: Update files from upstream"` to update the replica.
 Except with the "Any branch" workflows, you don't need to pick the correct branch, the workflow does it for you.
 
+***
 
 ## Building
 
@@ -30,6 +31,8 @@ An APK is automatically generated as well if you open a pull request to `kiwibro
 The APK that you will receive is named `Wiki Browser` (not `Kiwi Browser`).
 
 This is intentional. Dev builds are called `Wiki Browser`, and become `Kiwi Browser` once they pass review.
+
+***
 
 ## Importing new files from Chromium
 
@@ -59,3 +62,11 @@ Once you are done importing files from Chromium you need to adapt the code of Ki
 
 If you import an image (a resource in a `drawable` or a `mipmap` folder), for example `chrome/android/java/res/drawable-hdpi/btn_left.png` then the workflow will automatically import `chrome/android/java/res/drawable-*/btn_left.png` so you don't need to run the workflow for each resolution folder.
 
+***
+
+## Changing Chromium version (advanced)
+
+To change to another Chromium version, use workflow `"Chromium: Update files from upstream"`.
+The workflow is going to ask you to which version number you want to upgrade or downgrade.
+
+Changing the Chromium version is going to work, but the build system doesn't support it yet, so you will not be able to get an APK if you change the version (for now).
