@@ -30,3 +30,32 @@ An APK is automatically generated as well if you open a pull request to `kiwibro
 The APK that you will receive is named `Wiki Browser` (not `Kiwi Browser`).
 
 This is intentional. Dev builds are called `Wiki Browser`, and become `Kiwi Browser` once they pass review.
+
+## Importing new files from Chromium
+
+Instead of importing 50 GB of files, we import only the files that we need from Chromium
+or that we intend to modify.
+
+This is done using the `"Chromium: Import file"` workflow.
+
+```
+[real chromium repository] -------> [kiwibrowser/src.next:chromium]
+                 workflow "Chromium: Import file"
+```
+
+In the `chromium` branch, you have untouched, and unmodified files of Chromium.
+
+Once you are done importing files from Chromium you need to adapt the code of Kiwi on top of the code in the Chromium `Kiwi: Rebase on top of Chromium branch`
+
+```
+                                    [kiwibrowser/src.next:kiwi]
+                                               /|\
+                                                |
+                                                | workflow "Kiwi: Rebase on top of Chromium branch"
+                                                |
+[real chromium repository] -------> [kiwibrowser/src.next:chromium]
+                 workflow "Chromium: Import file"
+```
+
+If you import an image (a resource in a `drawable` or a `mipmap` folder), for example `chrome/android/java/res/drawable-hdpi/btn_left.png` then the workflow will automatically import `chrome/android/java/res/drawable-*/btn_left.png` so you don't need to run the workflow for each resolution folder.
+
