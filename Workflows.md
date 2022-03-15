@@ -16,3 +16,17 @@ To keep the size of the repository small, we replicate only the files that are c
 * Use workflow `"Chromium: Update files from upstream"` to update the replica.
 Except with the "Any branch" workflows, you don't need to pick the correct branch, the workflow does it for you.
 
+
+## Building
+
+Use workflow `"Any branch: Build apk"` to build Kiwi.
+
+The generated APK will appear on the releases page of your project.
+
+It will be a draft release, so only you can see it, but you can change that by editing the release.
+
+An APK is automatically generated as well if you open a pull request to `kiwibrowser/src.next:kiwi`.
+
+The APK that you will receive is named `Wiki Browser` (not `Kiwi Browser`).
+
+This is intentional. Dev builds are called `Wiki Browser`, and become `Kiwi Browser` once they pass review.
