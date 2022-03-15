@@ -45,8 +45,7 @@ When you accept a pull request:
  - If the source repository has multiple commits for the fix or the commit names are not very explicit or messy, use `Squash and merge`.
 
 ***
-# Coding
-## Code style
+# Code style
 
 Follow the Chromium code style with one exception:
 
